@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>House Torres E-Portfolio</title>
+    <meta
+      name="description"
+      content="A dark medieval fantasy e-portfolio for Kyan Prince D. Torres."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <canvas id="atmosphere" aria-hidden="true"></canvas>
+    <audio id="background-music" src="assets/game-of-thrones-opening.mp3" loop preload="auto"></audio>
+    <div class="dragon-sky" aria-hidden="true">
+      <div class="dragon-shape dragon-one"></div>
+      <div class="dragon-shape dragon-two"></div>
+    </div>
+    <div class="flame-wall" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="torch torch-left" aria-hidden="true"></div>
+    <div class="torch torch-right" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="brand-mark">T</span>
+        House Torres
+      </a>
+      <nav class="nav" aria-label="Portfolio sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#council">Council</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="music-toggle" type="button" id="music-toggle" aria-pressed="false">
+        Play Music
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Dark Fantasy Portfolio</p>
+          <h1>Kyan Prince D. Torres, sworn to clarity, courage, and creative work.</h1>
+          <p class="intro">
+            Welcome to a medieval-inspired e-portfolio forged in shadow, ice,
+            firelight, and steel. Explore the work, skills, and journey of House Torres.
+          </p>
+          <div class="hero-actions" aria-label="Main actions">
+            <a class="button primary" href="#projects">View Projects</a>
+            <button class="button secondary" type="button" id="summon-raven">
+              Summon Raven
+            </button>
+          </div>
+          <div class="house-controls" aria-label="Choose a portfolio house theme">
+            <span>Choose a house:</span>
+            <button class="theme-chip active" type="button" data-theme="winter">Winter</button>
+            <button class="theme-chip" type="button" data-theme="ember">Ember</button>
+            <button class="theme-chip" type="button" data-theme="dragon">Dragon</button>
+          </div>
+          <div class="status-panel" aria-live="polite">
+            <span id="house-status">Winter mode: snow, steel, and quiet focus.</span>
+          </div>
+        </div>
+
+        <figure class="portrait-card" aria-label="Portfolio portrait">
+          <div class="portrait-frame">
+            <img src="assets/kyan.jpg" alt="Portrait of Kyan Prince D. Torres" />
+          </div>
+          <figcaption>
+            <span>House Words</span>
+            Work with honor. Create with purpose.
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="raven-modal" id="raven-modal" hidden>
+        <div class="raven-scroll" role="dialog" aria-modal="true" aria-labelledby="raven-title">
+          <p class="section-label">Raven Message</p>
+          <h3 id="raven-title">A message has arrived</h3>
+          <p id="raven-body">
+            House Torres presents a portfolio of learning, creativity, and steady growth.
+          </p>
+          <button class="button primary" type="button" id="raven-close">Close</button>
+        </div>
+      </div>
+
+      <section id="about" class="section two-column">
+        <div>
+          <p class="section-label">About Me</p>
+          <h2>A short introduction</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            I am a motivated learner who values creativity, responsibility, and
+            continuous improvement. I enjoy creating organized work, solving
+            problems, and learning new skills that help me grow personally and
+            professionally.
+          </p>
+          <p>
+            My goal is to use my knowledge and experiences to contribute
+            meaningful work while becoming more confident, skilled, and prepared
+            for future opportunities.
+          </p>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="section-heading">
+          <p class="section-label">Skills</p>
+          <h2>What I can do</h2>
+        </div>
+        <div class="skill-grid">
+          <article class="skill">
+            <span>01</span>
+            <h3>Communication</h3>
+            <p>Presenting ideas clearly through speaking, writing, and teamwork.</p>
+          </article>
+          <article class="skill">
+            <span>02</span>
+            <h3>Creativity</h3>
+            <p>Designing simple, useful, and visually pleasing outputs.</p>
+          </article>
+          <article class="skill">
+            <span>03</span>
+            <h3>Organization</h3>
+            <p>Managing tasks, deadlines, and information in a structured way.</p>
+          </article>
+          <article class="skill">
+            <span>04</span>
+            <h3>Problem Solving</h3>
+            <p>Finding practical solutions and improving through feedback.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="section-heading">
+          <p class="section-label">Projects</p>
+          <h2>Selected work</h2>
+        </div>
+        <div class="project-list">
+          <article class="project" tabindex="0">
+            <div>
+              <p class="project-type">Academic Project</p>
+              <h3>Research Presentation</h3>
+            </div>
+            <p>
+              A clear presentation explaining a topic, supported by organized
+              information, visuals, and a concise summary of findings.
+            </p>
+            <button class="project-reveal" type="button">Reveal Strength</button>
+            <p class="project-secret">Strength gained: research, confidence, and clear storytelling.</p>
+          </article>
+          <article class="project" tabindex="0">
+            <div>
+              <p class="project-type">Creative Output</p>
+              <h3>Digital Poster Design</h3>
+            </div>
+            <p>
+              A minimalist poster that communicates a message using balanced
+              layout, readable typography, and purposeful color choices.
+            </p>
+            <button class="project-reveal" type="button">Reveal Strength</button>
+            <p class="project-secret">Strength gained: visual balance, style, and design judgment.</p>
+          </article>
+          <article class="project" tabindex="0">
+            <div>
+              <p class="project-type">Personal Work</p>
+              <h3>Reflection Journal</h3>
+            </div>
+            <p>
+              A written reflection showing personal growth, learning
+              experiences, and goals for continuous improvement.
+            </p>
+            <button class="project-reveal" type="button">Reveal Strength</button>
+            <p class="project-secret">Strength gained: self-awareness, discipline, and growth mindset.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="council" class="section council">
+        <div class="section-heading">
+          <p class="section-label">Small Council</p>
+          <h2>Interactive portfolio stats</h2>
+        </div>
+        <div class="council-grid">
+          <button class="council-seat" type="button" data-message="Communication keeps the whole kingdom aligned.">
+            <span>Voice</span>
+            <strong>Communication</strong>
+          </button>
+          <button class="council-seat" type="button" data-message="Creativity turns ordinary work into something memorable.">
+            <span>Vision</span>
+            <strong>Creativity</strong>
+          </button>
+          <button class="council-seat" type="button" data-message="Organization makes every quest easier to finish.">
+            <span>Order</span>
+            <strong>Organization</strong>
+          </button>
+          <button class="council-seat" type="button" data-message="Problem solving is the sword that gets sharper with practice.">
+            <span>Steel</span>
+            <strong>Problem Solving</strong>
+          </button>
+        </div>
+        <p class="council-message" id="council-message">
+          Select a council seat to reveal a portfolio strength.
+        </p>
+      </section>
+
+      <section class="section two-column">
+        <div>
+          <p class="section-label">Experience</p>
+          <h2>Learning journey</h2>
+        </div>
+        <div class="timeline">
+          <article>
+            <time>2026</time>
+            <h3>Portfolio Development</h3>
+            <p>Created an organized e-portfolio to present skills and projects.</p>
+          </article>
+          <article>
+            <time>2025</time>
+            <h3>School Activities</h3>
+            <p>Joined activities that strengthened teamwork and confidence.</p>
+          </article>
+          <article>
+            <time>2024</time>
+            <h3>Skill Building</h3>
+            <p>Improved communication, design, and research skills through practice.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <p class="section-label">Contact</p>
+        <h2>Send a raven</h2>
+        <p>
+          You can replace these details with your real email, social link, or
+          school information.
+        </p>
+        <div class="contact-links">
+          <a href="torreskyanprince@gmail.com">torreskyanprince@gmail.com</a>
+          <a href="https://www.linkedin.com/in/kyan-torres-724a9b347/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
